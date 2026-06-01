@@ -7,33 +7,41 @@ const savedTheme = localStorage.getItem("theme") || "dark";
 html.setAttribute("data-theme", savedTheme);
 updateThemeIcon(savedTheme);
 
-themeToggle.addEventListener("click", () => {
-  const current = html.getAttribute("data-theme");
-  const next = current === "dark" ? "light" : "dark";
-  html.setAttribute("data-theme", next);
-  localStorage.setItem("theme", next);
-  updateThemeIcon(next);
-});
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const current = html.getAttribute("data-theme");
+    const next = current === "dark" ? "light" : "dark";
+    html.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
+    updateThemeIcon(next);
+  });
+}
 
 function updateThemeIcon(theme) {
-  themeIcon.className = theme === "dark" ? "fa-solid fa-sun" : "fa-solid fa-moon";
+  if (themeIcon) {
+    themeIcon.className = theme === "dark" ? "fa-solid fa-sun" : "fa-solid fa-moon";
+  }
 }
 
 // ===== NAVBAR SCROLL =====
 const navbar = document.getElementById("navbar");
 window.addEventListener("scroll", () => {
-  navbar.classList.toggle("scrolled", window.scrollY > 60);
+  if (navbar) {
+    navbar.classList.toggle("scrolled", window.scrollY > 60);
+  }
 });
 
 // ===== HAMBURGER =====
 const hamburger = document.getElementById("hamburger");
 const mobileMenu = document.getElementById("mobileMenu");
-hamburger.addEventListener("click", () => {
-  mobileMenu.classList.toggle("open");
-});
-mobileMenu.querySelectorAll("a").forEach(a => {
-  a.addEventListener("click", () => mobileMenu.classList.remove("open"));
-});
+if (hamburger && mobileMenu) {
+  hamburger.addEventListener("click", () => {
+    mobileMenu.classList.toggle("open");
+  });
+  mobileMenu.querySelectorAll("a").forEach(a => {
+    a.addEventListener("click", () => mobileMenu.classList.remove("open"));
+  });
+}
 
 // ===== LIGHTBOX (TOMBOL X) FIX =====
 const lightbox = document.getElementById("lightbox");
@@ -42,7 +50,6 @@ if (lightboxClose && lightbox) {
   lightboxClose.addEventListener("click", () => {
     lightbox.classList.add("hidden");
   });
-  // Tutup jika klik area luar gambar
   lightbox.addEventListener("click", (e) => {
     if (e.target === lightbox) {
       lightbox.classList.add("hidden");
@@ -140,46 +147,56 @@ stars.forEach(star => {
   });
   star.addEventListener("click", () => {
     selectedRating = Number(star.dataset.val);
-    ratingInput.value = selectedRating;
+    if (ratingInput) ratingInput.value = selectedRating;
     stars.forEach(s => s.classList.toggle("active", Number(s.dataset.val) <= selectedRating));
   });
 });
 
 // ===== COMMENT FORM =====
-document.getElementById("reviewForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const btn = e.target.querySelector("button[type=submit]");
-  const username = document.getElementById("name").value.trim();
-  const rating = document.getElementById("rating").value;
-  const review = document.getElementById("message").value.trim();
+const reviewForm = document.getElementById("reviewForm");
+if (reviewForm) {
+  reviewForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = e.target.querySelector("button[type=submit]");
+    const username = document.getElementById("name").value.trim();
+    const rating = document.getElementById("rating").value;
+    const review = document.getElementById("message").value.trim();
 
-  if (!username || !review) return;
+    if (!username || !review) return;
 
-  btn.disabled = true;
-  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengirim...';
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengirim...';
 
-  try {
-    if (typeof window.firebaseAddReview === "function") {
-      await window.firebaseAddReview(username, rating, review);
-      e.target.reset();
-      selectedRating = 5;
-      ratingInput.value = 5;
-      stars.forEach(s => s.classList.add("active"));
-      btn.innerHTML = '<i class="fa-solid fa-check"></i> Terkirim!';
-      setTimeout(() => {
-        btn.innerHTML = 'Kirim <i class="fa-solid fa-paper-plane"></i>';
-        btn.disabled = false;
-      }, 2000);
+    try {
+      if (typeof window.firebaseAddReview === "function") {
+        await window.firebaseAddReview(username, rating, review);
+        e.target.reset();
+        selectedRating = 5;
+        if (ratingInput) ratingInput.value = 5;
+        stars.forEach(s => s.classList.add("active"));
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> Terkirim!';
+        setTimeout(() => {
+          btn.innerHTML = 'Kirim <i class="fa-solid fa-paper-plane"></i>';
+          btn.disabled = false;
+        }, 2000);
+      }
+    } catch (err) {
+      console.error(err);
+      btn.innerHTML = 'Gagal. Coba lagi.';
+      btn.disabled = false;
     }
-  } catch (err) {
-    console.error(err);
-    btn.innerHTML = 'Gagal. Coba lagi.';
-    btn.disabled = false;
-  }
-});
+  });
+}
 
-// ===== EXPERIENCE DATA =====
-const experiences = [
+// ===== EXPERIENCE DATA (DIPISAH: JOB & PROJECT) =====
+const jobs = [
+  {
+    company: "D~NET",
+    role: "Fiber Technician (Project Based)",
+    period: "April 2026 – Present",
+    desc: "Responsible for fiber optic network installation and infrastructure deployment, focusing on FTTH (Fiber to the Home) rollouts. Managed ODP (Optical Distribution Pack) installations, optical core splicing, and executed prompt field troubleshooting to ensure optimal network connectivity.",
+    tags: ["FTTH", "ODP Installation", "Fiber Optic", "Troubleshooting"]
+  },
   {
     company: "MyArdiHome",
     role: "Network Engineer Intern",
@@ -203,9 +220,45 @@ const experiences = [
   }
 ];
 
-const timeline = document.getElementById("expTimeline");
-if (timeline) {
-  experiences.forEach((exp, i) => {
+const projects = [
+  {
+    company: "OSIS E-Voting System (OSISTYMSTA)",
+    role: "Fullstack & Server Deployment",
+    period: "April 2026",
+    desc: "Built and deployed a secure school e-voting system using Node.js and PostgreSQL. Managed Debian 13 server configuration and Nginx reverse proxy, implementing a real-time admin dashboard and strict one-vote-per-user validation.",
+    tags: ["Node.js", "PostgreSQL", "Debian 13", "Nginx"]
+  },
+  {
+    company: "Mall Area Surabaya",
+    role: "Lead Project — FortiGate Firewall Migration",
+    period: "June 2025",
+    desc: "Led the network infrastructure transition and FortiGate firewall deployment in a mall environment. Handled cutover planning, firewall policy adjustments, connectivity verification, and post-migration troubleshooting.",
+    tags: ["FortiGate", "Firewall Migration", "Network Security", "Troubleshooting"]
+  },
+  {
+    company: "Server Infrastructure Jombang",
+    role: "Network Security Assessment",
+    period: "February 2026",
+    desc: "Assisted in network security assessments by identifying vulnerabilities in network services. Conducted basic security testing on server access and supported post-assessment troubleshooting and verification procedures.",
+    tags: ["Security Assessment", "Vulnerability Checking", "Server Access", "Testing"]
+  },
+  {
+    company: "In-Net Internal Services",
+    role: "Server Deployment — Payment, Storage & Streaming",
+    period: "February 2026",
+    desc: "Configured server infrastructure to deploy internal payment gateways, centralized storage, and media streaming services. Handled environment preparation, service integration, and post-deployment system monitoring.",
+    tags: ["Server Deployment", "Storage System", "Streaming Service", "Integration"]
+  }
+];
+
+// Fungsi Helper untuk merender data ke Timeline
+function renderTimeline(dataArray, targetElementId) {
+  const timelineContainer = document.getElementById(targetElementId);
+  if (!timelineContainer) return;
+  
+  timelineContainer.innerHTML = ""; 
+  
+  dataArray.forEach((item, i) => {
     const card = document.createElement("div");
     card.className = "exp-card";
     card.style.animationDelay = `${i * 0.1}s`;
@@ -213,15 +266,15 @@ if (timeline) {
       <div class="exp-dot">${i + 1}</div>
       <div class="exp-body">
         <div class="exp-meta">
-          <span class="exp-company">${exp.company}</span>
-          <span class="exp-period">${exp.period}</span>
+          <span class="exp-company">${item.company}</span>
+          <span class="exp-period">${item.period}</span>
         </div>
-        <div class="exp-role">${exp.role}</div>
-        <p class="exp-desc">${exp.desc}</p>
-        <div class="exp-tags">${exp.tags.map(t => `<span class="exp-tag">${t}</span>`).join("")}</div>
+        <div class="exp-role">${item.role}</div>
+        <p class="exp-desc">${item.desc}</p>
+        <div class="exp-tags">${item.tags.map(t => `<span class="exp-tag">${t}</span>`).join("")}</div>
       </div>
     `;
-    timeline.appendChild(card);
+    timelineContainer.appendChild(card);
   });
 }
 
@@ -300,16 +353,53 @@ function loadManageList(items) {
   });
 }
 
-// ===== SCROLL ANIMATION =====
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.style.animation = "fadeUp 0.6s ease both";
-      observer.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.1 });
+// ===== INITIATE TIMELINE, ANIMATION & TABS ON LOAD =====
+document.addEventListener("DOMContentLoaded", () => {
+  // 1. Eksekusi Render Data Awal
+  renderTimeline(jobs, "jobTimeline");
+  renderTimeline(projects, "projectTimeline");
 
-document.querySelectorAll(".skill-card, .exp-card, .review-card").forEach(el => {
-  observer.observe(el);
+  // 2. LOGIKA SWITCHER TAB EXPERIENCE (SINKRON DENGAN HTML SEKARANG)
+  const expTabs = document.querySelectorAll(".exp-tabs-container .tab-btn");
+  expTabs.forEach(btn => {
+    btn.addEventListener("click", () => {
+      // Reset status aktif tombol di dalam kontainer experience
+      expTabs.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      
+      // Sembunyikan semua konten timeline
+      document.querySelectorAll(".exp-tab-content").forEach(content => {
+        content.classList.add("hidden");
+      });
+      
+      // Munculkan konten timeline yang ditargetkan (job atau project)
+      const targetId = `${btn.dataset.exptab}Timeline`;
+      const targetContent = document.getElementById(targetId);
+      if (targetContent) {
+        targetContent.classList.remove("hidden");
+        
+        // Reset animasi kartu agar bergerak kembali saat tab ditukar
+        targetContent.querySelectorAll(".exp-card").forEach(card => {
+          card.style.animation = "none";
+          setTimeout(() => {
+            card.style.animation = "";
+          }, 10);
+        });
+      }
+    });
+  });
+
+  // 3. Global Intersection Observer untuk Animasi Scroll
+  const scrollObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.animation = "fadeUp 0.6s ease both";
+        scrollObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll(".skill-card, .exp-card, .review-card").forEach(el => {
+    if (el) scrollObserver.observe(el);
+  });
 });

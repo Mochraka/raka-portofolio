@@ -113,14 +113,24 @@
   </div>
 </section>
 
-<!-- ===== EXPERIENCE ===== -->
 <section id="experience">
   <div class="container">
     <div class="section-label">// 03</div>
-    <h2 class="section-title">Experience</h2>
-    <div class="exp-timeline" id="expTimeline">
-      <!-- Diisi dari JS / bisa hardcode di sini -->
-    </div>
+  <h2 class="section-title">Experience</h2>
+  
+  <div class="exp-tabs-container">
+    <button class="tab-btn active" data-exptab="job">
+      <i class="fa-solid fa-briefcase"></i> Work Experience
+    </button>
+    <button class="tab-btn" data-exptab="project">
+      <i class="fa-solid fa-code-branch"></i> Project Record
+    </button>
+  </div>
+  <div style="height: 45px; width: 100%; clear: both;"></div>
+  
+  <div class="exp-content-wrapper">
+    <div id="jobTimeline" class="exp-tab-content timeline-container"></div>
+    <div id="projectTimeline" class="exp-tab-content timeline-container hidden"></div>
   </div>
 </section>
 
