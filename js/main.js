@@ -57,10 +57,10 @@ if (lightboxClose && lightbox) {
   });
 }
 
-// ===== GALLERY TABS =====
-document.querySelectorAll(".tab-btn").forEach(btn => {
+// ===== GALLERY TABS (hanya tombol di dalam #gallery) =====
+document.querySelectorAll("#gallery .tab-btn").forEach(btn => {
   btn.addEventListener("click", () => {
-    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll("#gallery .tab-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
     if (window.firebaseFetchGallery) {
       window.firebaseFetchGallery(btn.dataset.tab);
@@ -359,36 +359,28 @@ document.addEventListener("DOMContentLoaded", () => {
   renderTimeline(jobs, "jobTimeline");
   renderTimeline(projects, "projectTimeline");
 
-  // 2. LOGIKA SWITCHER TAB EXPERIENCE (SINKRON DENGAN HTML SEKARANG)
-  const expTabs = document.querySelectorAll(".exp-tabs-container .tab-btn");
-  expTabs.forEach(btn => {
-    btn.addEventListener("click", () => {
-      // Reset status aktif tombol di dalam kontainer experience
-      expTabs.forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      
-      // Sembunyikan semua konten timeline
-      document.querySelectorAll(".exp-tab-content").forEach(content => {
-        content.classList.add("hidden");
-      });
-      
-      // Munculkan konten timeline yang ditargetkan (job atau project)
-      const targetId = `${btn.dataset.exptab}Timeline`;
-      const targetContent = document.getElementById(targetId);
-      if (targetContent) {
-        targetContent.classList.remove("hidden");
-        
-        // Reset animasi kartu agar bergerak kembali saat tab ditukar
-        targetContent.querySelectorAll(".exp-card").forEach(card => {
-          card.style.animation = "none";
-          setTimeout(() => {
-            card.style.animation = "";
-          }, 10);
-        });
-      }
-    });
-  });
+  // 2. LOGIKA SWITCHER TAB EXPERIENCE (hanya tombol di dalam .exp-tabs-container)
+const expTabs = document.querySelectorAll(".exp-tabs-container .tab-btn");
+expTabs.forEach(btn => {
+  btn.addEventListener("click", () => {
+    expTabs.forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
 
+    document.querySelectorAll(".exp-tab-content").forEach(content => {
+      content.classList.add("hidden");
+    });
+
+    const targetId = `${btn.dataset.exptab}Timeline`;
+    const targetContent = document.getElementById(targetId);
+    if (targetContent) {
+      targetContent.classList.remove("hidden");
+      targetContent.querySelectorAll(".exp-card").forEach(card => {
+        card.style.animation = "none";
+        setTimeout(() => { card.style.animation = ""; }, 10);
+      });
+    }
+  });
+});
   // 3. Global Intersection Observer untuk Animasi Scroll
   const scrollObserver = new IntersectionObserver((entries) => {
     entries.forEach(e => {

@@ -681,61 +681,20 @@ footer p { color: var(--text3); font-size: 0.85rem; margin-bottom: 1.5rem; }
   .gallery-grid { grid-template-columns: 1fr 1fr; }
   .hero-content h1 { letter-spacing: -1px; }
 }
-
-/* ===== EXPERIENCE TABS LAYOUT FIX ===== */
+/* ===== EXPERIENCE TABS ===== */
 .exp-tabs-container {
-  display: flex !important;
-  justify-content: center !important;
-  align-items: center !important;
-  gap: 24px !important;
-  margin-top: 40px !important;
-  margin-bottom: 0 !important; /* Kita nolkan margin bawahnya */
-  width: 100% !important;
-  clear: both !important;
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0;
 }
 
-/* TARGET UTAMA: Dorong paksa kontainer kartu ke bawah */
-.exp-tab-content.timeline-container {
-  padding-top: 50px !important; /* Memberikan ruang napas vertikal di atas kartu */
-  margin-top: 20px !important;  /* Jarak tambahan luar */
-  clear: both !important;
-}
-
-/* Styling tombol kotak tetap sama */
-.exp-tabs-container .tab-btn {
-  background: #1a1a24 !important; 
-  color: #a0a0a5 !important;
-  border: 2px solid rgba(255, 255, 255, 0.1) !important; 
-  padding: 12px 26px !important;
-  font-size: 0.95rem !important;
-  font-weight: 700 !important;
-  border-radius: 8px !important; 
-  cursor: pointer;
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 10px !important;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin: 0 !important;
-  float: none !important;
-  transition: all 0.25s ease-in-out !important;
-  box-shadow: none !important;
-}
-
-.exp-tabs-container .tab-btn:hover:not(.active) {
-  background: #252533 !important;
-  color: #ffffff !important;
-  border-color: rgba(255, 255, 255, 0.3) !important;
-  transform: translateY(-2px);
-}
-
-.exp-tabs-container .tab-btn.active {
-  background: var(--primary, #00ffcc) !important;
-  color: #0b0b0f !important; 
-  border-color: var(--primary, #00ffcc) !important;
-  box-shadow: 0 4px 15px rgba(0, 255, 210, 0.3) !important;
-}
+/* Tombol experience ikut style .tab-btn dari gallery — sudah otomatis */
+/* Tidak perlu override apapun */
 
 .exp-tab-content.hidden {
   display: none !important;
+}
+
+.timeline-container {
+  padding-top: 25px;
 }
