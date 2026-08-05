@@ -191,30 +191,37 @@ if (reviewForm) {
 // ===== EXPERIENCE DATA (DIPISAH: JOB & PROJECT) =====
 const jobs = [
   {
+    company: "FIVESTAR TEKNOLOGI NUSANTARA",
+    role: "NOC & SYSADMIN",
+    period: "August 2026 – Present",
+    desc: "Responsible for monitoring network infrastructure, server administration, and system reliability to ensure optimal operational performance. Executed proactive troubleshooting, network security maintenance, and managed core IT systems to support seamless enterprise connectivity.",
+    tags: ["Network Operations", "SysAdmin", "Server Management", "Infrastructure Monitoring", "Troubleshooting"]
+  },
+  {
     company: "D~NET",
     role: "Fiber Technician (Project Based)",
-    period: "April 2026 – Present",
+    period: "April 2026 – July 2026",
     desc: "Responsible for fiber optic network installation and infrastructure deployment, focusing on FTTH (Fiber to the Home) rollouts. Managed ODP (Optical Distribution Pack) installations, optical core splicing, and executed prompt field troubleshooting to ensure optimal network connectivity.",
     tags: ["FTTH", "ODP Installation", "Fiber Optic", "Troubleshooting"]
   },
   {
     company: "MyArdiHome",
     role: "Network Engineer Intern",
-    period: "November 2025 – Januari 2026",
+    period: "November 2025 – January 2026",
     desc: "Practical implementation of medium- to advanced-scale network infrastructure. Assisted in network cable installation and jointing processes. Supported network administration tasks and connectivity management.",
     tags: ["Network Infrastructure", "Cable Installation", "Network Admin", "Connectivity"]
   },
   {
     company: "PT Kinarya Utama Teknik",
     role: "Telecommunications Intern",
-    period: "Agustus - Oktober 2025",
+    period: "August - October 2025",
     desc: "Learned fundamentals of BTS power systems and tower network infrastructure. Studied telecommunications provider network operations and tower connectivity. Gained understanding of provider infrastructure used in field operations.",
     tags: ["BTS", "Tower Network", "Telecommunications", "Power Systems"]
   },
   {
     company: "PT Inara Digital Telekomunikasi",
     role: "Network Intern",
-    period: "Juli - Desember 2024",
+    period: "July - December 2024",
     desc: "Observed and assisted in medium-scale network topology implementation. Deepened understanding of routing, switching, and network device management. Supported basic troubleshooting for network connectivity issues.",
     tags: ["Routing", "Switching", "Network Topology", "Troubleshooting"]
   }
