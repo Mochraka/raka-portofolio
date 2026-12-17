@@ -193,9 +193,16 @@ const jobs = [
   {
     company: "FIVESTAR TEKNOLOGI NUSANTARA",
     role: "NOC & SYSADMIN",
-    period: "August 2026 – Present",
+    period: "January 2027 – Present",
     desc: "Responsible for monitoring network infrastructure, server administration, and system reliability to ensure optimal operational performance. Executed proactive troubleshooting, network security maintenance, and managed core IT systems to support seamless enterprise connectivity.",
     tags: ["Network Operations", "SysAdmin", "Server Management", "Infrastructure Monitoring", "Troubleshooting"]
+  },
+  {
+    company: "PT Techperkasa Solusindo",
+    role: "NOC Staff",
+    period: "August 2026 – December 2026",
+    desc: "Responsible for monitoring network infrastructure to ensure optimal operational performance. Executed proactive troubleshooting and network maintenance to support stable enterprise connectivity.",
+    tags: ["Network Operations", "Infrastructure Monitoring", "Troubleshooting"]
   },
   {
     company: "D~NET",
@@ -228,6 +235,20 @@ const jobs = [
 ];
 
 const projects = [
+  {
+    company: "PT Insan Berkah Solusindo",
+    role: "Interviewer — Network Engineer Staff",
+    period: "October 2026",
+    desc: "Served as an interviewer for Network Engineer Staff candidates, assessing their networking knowledge and technical readiness.",
+    tags: ["Technical Interview", "Recruitment", "Network Engineering"]
+  },
+  {
+    company: "IONIC 2026",
+    role: "Assessor — Networking Competition",
+    period: "September 2026",
+    desc: "Served as an assessor for the Networking competition category at IONIC 2026, evaluating participants' networking skills.",
+    tags: ["Assessor", "Networking", "Competition"]
+  },
   {
     company: "OSIS E-Voting System (OSISTYMSTA)",
     role: "Fullstack & Server Deployment",
